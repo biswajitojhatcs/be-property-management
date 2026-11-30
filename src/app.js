@@ -5,6 +5,7 @@ import globalErrorHandler from "./middlewares/error.middleware.js";
 import { authenticate } from "./middlewares/auth.middleware.js";
 import locationsRouter from "./modules/locations/location.routes.js";
 import uploadDir from "./config/storage.js";
+import bookingsRouter from "./modules/bookings/booking.routes.js";
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.use(authenticate);
 app.use("/properties", propertiesRouter);
 
 app.use("/locations", locationsRouter);
+
+app.use("/bookings", bookingsRouter);
 
 app.use(globalErrorHandler);
 

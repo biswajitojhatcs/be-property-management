@@ -21,6 +21,7 @@ model User {
   password   String
   role       Role       @default(CUSTOMER)
   properties Property[]
+  bookings   Booking[]
 
   @@map("users")
 }
@@ -63,6 +64,30 @@ model Property {
   status        Status       @default(PENDING)
   createdById   Int
   createdBy     User         @relation(fields: [createdById], references: [id])
+  bookings      Booking[]
 
   @@map("properties")
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  CHECKED_IN
+  CHECKED_OUT
+}
+
+model Booking {
+  id         Int           @id @default(autoincrement())
+  bookingId  String        @unique @db.VarChar(20)
+  startDate  DateTime      @db.DateTime(3)
+  endDate    DateTime      @db.DateTime(3)
+  status     BookingStatus
+  bookedById Int
+  bookedBy   User          @relation(fields: [bookedById], references: [id])
+  propertyId Int
+  property   Property      @relation(fields: [propertyId], references: [id])
+
+  @@map("bookings")
 }
