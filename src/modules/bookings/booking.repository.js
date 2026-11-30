@@ -18,10 +18,6 @@ export const saveBooking = async (data) => {
         },
       },
     },
-    include: {
-      bookedBy: true,
-      property: true,
-    },
   });
   return booking;
 };

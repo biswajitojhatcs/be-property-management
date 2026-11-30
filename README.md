@@ -287,3 +287,44 @@ Authorization: Bearer <your_jwt_token>
 #### Example:
 
 `<img src="http://localhost:8080/files/picture.jpg" alt="Image" />`
+
+## Bookings
+
+### 1. Create Booking
+
+**`POST /bookings/create`**
+
+**Headers:**
+
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+**Request Body:**
+
+```json
+{
+  "startDate": "2026-11-30T14:24:49.750Z",
+  "endDate": "2026-11-30T18:29:59.000Z",
+  "propertyId": 2
+}
+```
+
+**Success Status:** `201`
+
+**Response:**
+
+```json
+{
+  "message": "Booked successfully.",
+  "data": {
+    "id": 13,
+    "bookingId": "BKG-261130-411C44",
+    "startDate": "2026-11-30T14:24:49.750Z",
+    "endDate": "2026-11-30T18:29:59.000Z",
+    "status": "PENDING",
+    "bookedById": 4,
+    "propertyId": 2
+  }
+}
+```
