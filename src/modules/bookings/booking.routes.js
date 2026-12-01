@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createBooking } from "./booking.controller.js";
+import { createBooking, getBookings } from "./booking.controller.js";
 import { authorize } from "../../middlewares/auth.middleware.js";
 import { Role } from "../../../generated/prisma/enums.ts";
 import validate from "../../middlewares/validate.middleware.js";
@@ -13,5 +13,7 @@ router.post(
   validate(createBookingSchema),
   createBooking,
 );
+
+router.get("/getAll", getBookings);
 
 export default router;

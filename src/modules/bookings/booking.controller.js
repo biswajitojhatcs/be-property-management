@@ -19,3 +19,12 @@ export const createBooking = async (req, res) => {
     .status(201)
     .json({ message: "Booked successfully.", data: booking });
 };
+
+export const getBookings = async (req, res) => {
+  const user = req.user;
+  const bookingList = await bookingService.getAllBookings({
+    userId: user.id,
+    userRole: user.role,
+  });
+  return res.status(200).json(bookingList);
+};
