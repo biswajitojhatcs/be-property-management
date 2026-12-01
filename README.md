@@ -328,3 +328,62 @@ Authorization: Bearer <your_jwt_token>
   }
 }
 ```
+
+### 2. Booking List
+
+**`GET /bookings/getAll`**
+
+**Headers:**
+
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+**Success Status:** `200`
+
+**Response:**
+
+```json
+[
+  {
+    "id": 1,
+    "bookingId": "BKG-261130-0015E1",
+    "startDate": "2026-11-30T10:51:00.000Z",
+    "endDate": "2026-11-30T10:51:00.000Z",
+    "status": "PENDING",
+    "bookedById": 4,
+    "propertyId": 2,
+    "bookedBy": {
+      "id": 4,
+      "firstName": "first",
+      "lastName": "last",
+      "email": "customer@email.com"
+    },
+    "property": {
+      "id": 2,
+      "address": "Patia, Bhubaneswar",
+      "title": "1Bhk in patia",
+      "stateId": 26,
+      "cityId": 100,
+      "rentType": "DAILY",
+      "price": 1000,
+      "createdBy": {
+        "id": 5,
+        "firstName": "Biswajit",
+        "lastName": "Ojha",
+        "email": "biswajit@email.com"
+      },
+      "state": {
+        "id": 26,
+        "name": "Odisha",
+        "type": "State"
+      },
+      "city": {
+        "id": 100,
+        "name": "Bhubaneswar",
+        "stateId": 26
+      }
+    }
+  }
+]
+```
