@@ -179,3 +179,15 @@ export const updateStatus = async ({
   });
   return booking;
 };
+
+export const getCurrentAndUpcomingBookings = async (propertyId) => {
+  const bookings = await prisma.booking.findMany({
+    where: {
+      propertyId: propertyId,
+      endDate: {
+        gt: dayjs.utc().toDate(),
+      },
+    },
+  });
+  return bookings;
+};

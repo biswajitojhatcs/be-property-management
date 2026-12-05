@@ -58,3 +58,10 @@ export const updateBookingStatus = async (req, res) => {
     data: booking,
   });
 };
+
+export const getCurrentAndUpcomingBookings = async (req, res) => {
+  const bookings = await bookingService.getCurrentAndUpcomingBookings(
+    req.validated.params.propertyId,
+  );
+  return res.status(200).json(bookings);
+};

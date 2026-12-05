@@ -63,3 +63,9 @@ export const updateBookingStatus = async ({
   });
   return booking;
 };
+
+export const getCurrentAndUpcomingBookings = async (propertyId) => {
+  const bookings =
+    await bookingRepository.getCurrentAndUpcomingBookings(propertyId);
+  return bookings;
+};

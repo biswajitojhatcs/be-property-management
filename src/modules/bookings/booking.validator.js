@@ -64,3 +64,11 @@ export const updateBookingStatusSchema = z.object({
     ),
   }),
 });
+
+export const bookingParamsSchema = z.object({
+  params: z.object({
+    propertyId: z.coerce.number({
+      error: "Property id must be a valid number.",
+    }),
+  }),
+});
