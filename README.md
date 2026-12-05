@@ -425,3 +425,31 @@ Authorization: Bearer <your_jwt_token>
   }
 }
 ```
+
+### 4. Current And Upcoming Bookings For Property
+
+**`GET /bookings/currentAndUpcomingBookings/:propertyId`**
+
+**Headers:**
+
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+**Success Status:** `200`
+
+**Response:**
+
+```json
+[
+  {
+    "id": 14,
+    "bookingId": "BKG-261205-7E4466",
+    "startDate": "2026-12-05T14:24:49.750Z",
+    "endDate": "2026-12-06T18:29:59.000Z",
+    "status": "CHECKED_IN",
+    "bookedById": 4,
+    "propertyId": 2
+  }
+]
+```
