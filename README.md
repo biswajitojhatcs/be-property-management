@@ -387,3 +387,41 @@ Authorization: Bearer <your_jwt_token>
   }
 ]
 ```
+
+### 3. Booking Status Update
+
+**`POST /bookings/updateStatus`**
+
+**Headers:**
+
+```http
+Authorization: Bearer <your_jwt_token>
+```
+
+**Request Body:**
+
+```json
+{
+  "bookingId": 14,
+  "bookingStatus": "CHECKED_IN"
+}
+```
+
+**Success Status:** `200`
+
+**Response:**
+
+```json
+{
+  "message": "Status updated successfully.",
+  "data": {
+    "id": 14,
+    "bookingId": "BKG-261205-7E4466",
+    "startDate": "2026-12-05T14:24:49.750Z",
+    "endDate": "2026-12-06T18:29:59.000Z",
+    "status": "CHECKED_IN",
+    "bookedById": 4,
+    "propertyId": 2
+  }
+}
+```
