@@ -1,6 +1,7 @@
 import { z } from "zod";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc.js";
+import { BookingStatus } from "../../../generated/prisma/enums.ts";
 
 dayjs.extend(utc);
 
@@ -44,4 +45,22 @@ export const createBookingSchema = z.object({
         });
       }
     }),
+});
+
+export const updateBookingStatusSchema = z.object({
+  body: z.object({
+    bookingId: z.number({ error: "Booking id must be a number." }),
+    bookingStatus: z.enum(
+      [
+        BookingStatus.APPROVED,
+        BookingStatus.REJECTED,
+        BookingStatus.CANCELLED,
+        BookingStatus.CHECKED_IN,
+        BookingStatus.CHECKED_OUT,
+      ],
+      {
+        error: "Please provide a valid status.",
+      },
+    ),
+  }),
 });

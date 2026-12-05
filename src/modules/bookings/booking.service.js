@@ -48,3 +48,18 @@ export const getAllBookings = async ({ userId, userRole }) => {
     },
   }));
 };
+
+export const updateBookingStatus = async ({
+  userId,
+  userRole,
+  bookingIdPrimary,
+  status,
+}) => {
+  const booking = await bookingRepository.updateStatus({
+    bookingIdPrimary,
+    userId,
+    userRole,
+    status,
+  });
+  return booking;
+};

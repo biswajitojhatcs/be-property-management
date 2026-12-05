@@ -1,5 +1,18 @@
-import { BookingStatus, Status } from "../../../generated/prisma/enums.ts";
+import {
+  BookingStatus,
+  Role,
+  Status,
+} from "../../../generated/prisma/enums.ts";
 import { prisma } from "../../lib/prisma.js";
+import {
+  getExpectedBookingStatus,
+  getNewBookingStatus,
+} from "../../utils/booking.utils.js";
+
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc.js";
+
+dayjs.extend(utc);
 
 export const saveBooking = async (data) => {
   const { bookedById, propertyId, ...payload } = data;
@@ -134,4 +147,35 @@ export const getAllForCustomer = async (userId) => {
   });
 
   return bookings;
+};
+
+export const updateStatus = async ({
+  status,
+  bookingIdPrimary,
+  userId,
+  userRole,
+}) => {
+  const booking = await prisma.booking.update({
+    where: {
+      id: bookingIdPrimary,
+      status: getExpectedBookingStatus(status),
+      bookedById: userRole === Role.CUSTOMER ? userId : undefined,
+      property:
+        userRole === Role.PROPERTY_OWNER
+          ? {
+              createdById: userId,
+            }
+          : undefined,
+      startDate: {
+        lte: dayjs.utc().toDate(),
+      },
+      endDate: {
+        gte: dayjs.utc().toDate(),
+      },
+    },
+    data: {
+      status: getNewBookingStatus(status),
+    },
+  });
+  return booking;
 };
