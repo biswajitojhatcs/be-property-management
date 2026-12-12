@@ -1,3 +1,19 @@
+## Environment Configuration
+
+```env
+DATABASE_URL=mysql://username:password@localhost:3306/property_management
+DATABASE_USER=username
+DATABASE_PASSWORD=password
+DATABASE_NAME=property_management
+DATABASE_HOST=localhost
+DATABASE_PORT=3306
+
+PORT=8080
+
+JWT_SECRET_KEY=your_secret_key
+JWT_EXPIRES_IN=24h
+```
+
 # API Documentation
 
 ## **Base URL:** `http://localhost:8080`
